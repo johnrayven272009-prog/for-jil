@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Jil ♡</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #25203b, #0d0b16 65%);
+      color: #f7edf7;
+    }
+    .stars, .stars::before, .stars::after {
+      position: fixed; inset: 0; content: "";
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,210,240,.45) 1px, transparent 1px);
+      background-size: 90px 90px, 140px 140px;
+      background-position: 10px 20px, 40px 70px;
+      animation: drift 18s linear infinite;
+      pointer-events: none;
+    }
+    .stars::before { opacity: .35; transform: scale(1.2); animation-duration: 27s; }
+    .stars::after { opacity: .2; transform: scale(.8); animation-duration: 35s; }
+    @keyframes drift { to { transform: translateY(35px); } }
+
+    .card {
+      width: min(90vw, 440px);
+      padding: 42px 28px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 28px;
+      background: rgba(25, 20, 39, .72);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 80px rgba(0,0,0,.45);
+      position: relative;
+      z-index: 2;
+    }
+    .heart { font-size: 42px; animation: float 2.6s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+
+    h1 { margin: 10px 0 8px; font-size: 42px; font-weight: 500; }
+    .sub { opacity: .7; margin-bottom: 28px; font-family: Arial, sans-serif; font-size: 14px; }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 24px;
+      background: #f2c8df;
+      color: #211522;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(242,200,223,.25); }
+
+    #message {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 1s ease, opacity .8s ease, margin .8s ease;
+      margin-top: 0;
+      line-height: 1.8;
+      font-size: 17px;
+    }
+    #message.show { max-height: 500px; opacity: 1; margin-top: 28px; }
+    .signature { margin-top: 18px; opacity: .65; font-size: 14px; }
+    .note { margin-top: 24px; font: 12px Arial, sans-serif; opacity: .35; }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <main class="card">
+    <div class="heart">♡</div>
+    <h1>For Jil</h1>
+    <div class="sub">you found the little secret</div>
+
+    <button id="open">Open this</button>
+
+    <div id="message">
+      <p>Hey Jil,</p>
+      <p>
+        I don't really know how to put everything I feel into words,
+        but I wanted to make something just for you.
+      </p>
+      <p>
+        I like getting to know you little by little.
+        Every time I learn something new about you, somehow,
+        you become even more special to me.
+      </p>
+      <p>
+        No pressure, no big expectations. I just wanted you to know
+        that you're someone I'm genuinely happy I met.
+      </p>
+      <div class="signature">— Raven ♡</div>
+    </div>
+
+    <div class="note">made with a little too much thought</div>
+  </main>
+
+  <script>
+    const button = document.getElementById("open");
+    const message = document.getElementById("message");
+    button.addEventListener("click", () => {
+      message.classList.toggle("show");
+      button.textContent = message.classList.contains("show")
+        ? "♡"
+        : "Open this";
+    });
+  </script>
+</body>
+</html>
